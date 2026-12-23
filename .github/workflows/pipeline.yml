@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: 20
       - name: Install dependencies
-        run: npm install --package-lock-only --ignore-scripts && npm ci
+        run: npm ci
       - name: Lint project
         run: npm run lint
       - name: Run automated tests
@@ -42,6 +42,8 @@ jobs:
         run: npm run build
       - name: Smoke test built site
         run: npm run smoke
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
