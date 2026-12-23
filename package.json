@@ -1,0 +1,13 @@
+{
+  "name": "pipeline-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Учебный интерактивный проект для планирования DevOps pipeline",
+  "scripts": {
+    "lint": "node scripts/check.mjs",
+    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
