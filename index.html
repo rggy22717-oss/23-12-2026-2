@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Интерактивный учебный планировщик DevOps pipeline веб-проекта.">
+  <meta name="theme-color" content="#101827">
+  <title>Pipeline Lab — план автоматизации веб-проекта</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Pipeline Lab — главная"><span class="brand-mark">PL</span><span>Pipeline<span class="brand-light">Lab</span></span></a>
+    <nav aria-label="Основная навигация"><a href="#pipeline">Pipeline</a><a href="#levels">Уровни</a><a href="#checks">Проверка</a><a href="#guide">Инструкция</a></nav>
+    <span class="status-pill"><span class="status-dot"></span> Учебный стенд</span>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">DEVOPS · ПРАКТИЧЕСКАЯ РАБОТА</p>
+        <h1>От коммита<br><em>до результата.</em></h1>
+        <p class="hero-text">Интерактивный план автоматизации веб-проекта: этапы, зависимости, критерии готовности и безопасная остановка при сбое.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#pipeline">Изучить pipeline <span>↘</span></a><a class="text-link" href="#guide">Как это работает</a></div>
+      </div>
+      <div class="hero-visual" aria-label="Схема последовательности автоматизации">
+        <div class="visual-glow"></div><div class="terminal">
+          <div class="terminal-head"><span></span><span></span><span></span><small>pipeline.yml</small></div>
+          <div class="terminal-body"><p><b>01</b> <i>commit</i> <strong>✓</strong></p><p><b>02</b> <i>install</i> <strong>✓</strong></p><p><b>03</b> <i>lint / test</i> <strong>✓</strong></p><p><b>04</b> <i>build</i> <strong>✓</strong></p><p><b>05</b> <i>deploy</i> <span>…</span></p><p><b>06</b> <i>smoke test</i> <span>…</span></p></div>
+          <div class="terminal-foot"><span class="pulse"></span> последовательность готова к запуску</div>
+        </div>
+        <div class="floating-note"><span>6 этапов</span><small>с контролем качества</small></div>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Показатели плана">
+      <div><strong>06</strong><span>этапов pipeline</span></div><div><strong>03</strong><span>уровня сложности</span></div><div><strong>01</strong><span>точка остановки при сбое</span></div><div><strong>100%</strong><span>проверяемые критерии</span></div>
+    </section>
+
+    <section class="section" id="pipeline">
+      <div class="section-heading"><div><p class="eyebrow">01 / ПОСЛЕДОВАТЕЛЬНОСТЬ</p><h2>Как движется проект</h2></div><p>Каждый следующий этап запускается только после успешного завершения предыдущего.</p></div>
+      <div class="pipeline-layout">
+        <div class="stage-list" id="stage-list" aria-label="Этапы pipeline">
+          <button class="stage active" data-stage="0"><span class="stage-number">01</span><span><b>Commit</b><small>Фиксация изменений</small></span><span class="stage-arrow">↗</span></button>
+          <button class="stage" data-stage="1"><span class="stage-number">02</span><span><b>Install</b><small>Установка зависимостей</small></span><span class="stage-arrow">↗</span></button>
+          <button class="stage" data-stage="2"><span class="stage-number">03</span><span><b>Lint / Test</b><small>Проверка качества</small></span><span class="stage-arrow">↗</span></button>
+          <button class="stage" data-stage="3"><span class="stage-number">04</span><span><b>Build</b><small>Сборка проекта</small></span><span class="stage-arrow">↗</span></button>
+          <button class="stage" data-stage="4"><span class="stage-number">05</span><span><b>Deploy</b><small>Публикация результата</small></span><span class="stage-arrow">↗</span></button>
+          <button class="stage" data-stage="5"><span class="stage-number">06</span><span><b>Smoke test</b><small>Проверка опубликованной версии</small></span><span class="stage-arrow">↗</span></button>
+        </div>
+        <article class="stage-detail" aria-live="polite">
+          <div class="detail-top"><span class="detail-index" id="detail-index">ЭТАП 01</span><span class="detail-tag" id="detail-tool">Git</span></div>
+          <h3 id="detail-title">Commit — фиксация изменений</h3><p id="detail-description">Разработчик сохраняет завершённые изменения в репозитории. Коммит становится входной точкой автоматического процесса.</p>
+          <div class="detail-grid"><div><label>ВХОД</label><p id="detail-input">Изменённые файлы проекта</p></div><div><label>ВЫХОД</label><p id="detail-output">Новый commit в Git</p></div><div><label>КРИТЕРИЙ ГОТОВНОСТИ</label><p id="detail-criteria">Коммит существует, изменения доступны в целевой ветке.</p></div><div><label>ЕСЛИ ПРОИЗОШЁЛ СБОЙ</label><p id="detail-failure">Проверить ветку, права доступа и конфликт изменений; исправить и повторить отправку.</p></div></div>
+          <div class="dependency"><span>ЗАВИСИМОСТЬ</span><b id="detail-dependency">Начальный этап — внешних зависимостей нет.</b></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section levels-section" id="levels">
+      <div class="section-heading"><div><p class="eyebrow">02 / ТРИ УРОВНЯ</p><h2>Развивайте автоматизацию</h2></div><p>Одна задача раскрывается постепенно: от базового контроля до устойчивого процесса публикации.</p></div>
+      <div class="level-grid">
+        <article class="level-card"><span class="level-label">УРОВЕНЬ 01</span><div class="level-icon">⌁</div><h3>Базовый</h3><p>Понять порядок операций и настроить обязательные проверки перед сборкой.</p><ul><li>Commit и install</li><li>Lint и тестирование</li><li>Критерии готовности</li></ul><span class="level-result">Результат: проверенный код</span></article>
+        <article class="level-card featured"><span class="level-label">УРОВЕНЬ 02 · РАСШИРЕННЫЙ</span><div class="level-icon">◈</div><h3>Практический</h3><p>Добавить сборку, публикацию и проверку доступности опубликованной версии.</p><ul><li>Автоматический build</li><li>Deploy после успешных тестов</li><li>Smoke test</li></ul><span class="level-result">Результат: опубликованный сайт</span></article>
+        <article class="level-card"><span class="level-label">УРОВЕНЬ 03</span><div class="level-icon">⌘</div><h3>Продвинутый</h3><p>Сделать процесс управляемым: фиксировать артефакты, статусы и действия при сбоях.</p><ul><li>Отчёты и артефакты</li><li>Защита от ошибочного deploy</li><li>Повторный запуск после исправления</li></ul><span class="level-result">Результат: контролируемый pipeline</span></article>
+      </div>
+    </section>
+
+    <section class="section check-section" id="checks">
+      <div class="section-heading"><div><p class="eyebrow">03 / КОНТРОЛЬ РЕЗУЛЬТАТА</p><h2>Проверьте готовность</h2></div><p>Отметьте выполненные пункты. Индикатор обновится автоматически и покажет, что ещё требуется проверить.</p></div>
+      <div class="check-panel"><div class="check-summary"><div><span class="eyebrow">ГОТОВНОСТЬ ПЛАНА</span><div class="check-count"><strong id="check-count">0</strong><span>из 6 проверок</span></div></div><div class="progress-ring" role="img" aria-label="Прогресс выполнения"><svg viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="42"></circle><circle class="ring-value" id="ring-value" cx="50" cy="50" r="42"></circle></svg><span id="progress-percent">0%</span></div></div>
+        <div class="check-items">
+          <label><input type="checkbox" class="readiness-check"><span><b>Зависимости устанавливаются</b><small>Команда установки завершается без ошибок.</small></span></label>
+          <label><input type="checkbox" class="readiness-check"><span><b>Проверки качества проходят</b><small>Lint и автоматические тесты не находят блокирующих ошибок.</small></span></label>
+          <label><input type="checkbox" class="readiness-check"><span><b>Сборка создаёт артефакт</b><small>Выходная папка содержит готовые файлы сайта.</small></span></label>
+          <label><input type="checkbox" class="readiness-check"><span><b>Публикация зависит от сборки</b><small>Deploy не запускается при неуспешном build.</small></span></label>
+          <label><input type="checkbox" class="readiness-check"><span><b>Smoke test проверяет сайт</b><small>Опубликованная страница отвечает успешно.</small></span></label>
+          <label><input type="checkbox" class="readiness-check"><span><b>Сбой останавливает pipeline</b><small>Ошибка видна в журнале, дальнейшие шаги не выполняются.</small></span></label>
+        </div>
+        <div class="check-footer"><span id="check-message" aria-live="polite">Начните проверку пунктов готовности.</span><button class="button button-secondary" id="reset-checks" type="button">Сбросить отметки</button></div>
+      </div>
+    </section>
+
+    <section class="section guide-section" id="guide">
+      <div class="guide-copy"><p class="eyebrow">04 / ПОРЯДОК ДЕЙСТВИЙ</p><h2>Если этап завершился ошибкой</h2><p>Pipeline должен остановиться на проблемном шаге. Публикация непроверенного кода не допускается.</p><a class="button button-primary" href="https://docs.github.com/en/actions" target="_blank" rel="noopener noreferrer">Документация GitHub Actions ↗</a></div>
+      <ol class="recovery-list"><li><span>01</span><div><b>Найти проблемный шаг</b><p>Открыть журнал выполнения и прочитать первое сообщение об ошибке.</p></div></li><li><span>02</span><div><b>Определить причину</b><p>Проверить зависимости, конфигурацию, тесты и входные параметры.</p></div></li><li><span>03</span><div><b>Исправить и повторить</b><p>Внести изменение, отправить новый commit и запустить pipeline заново.</p></div></li><li><span>04</span><div><b>Подтвердить результат</b><p>Убедиться, что сборка, публикация и smoke test завершились успешно.</p></div></li></ol>
+    </section>
+  </main>
+  <footer><a class="brand" href="#top"><span class="brand-mark">PL</span><span>Pipeline<span class="brand-light">Lab</span></span></a><span>Учебный проект по автоматизации DevOps</span><a href="#top">Вернуться наверх ↑</a></footer>
+</body>
+</html>
